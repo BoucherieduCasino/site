@@ -17,6 +17,7 @@
   <meta name="geo.position" content="46.617922;6.756656"/>
   <meta name="ICBM" content="46.617922, 6.756656"/>
   <link rel="canonical" href="https://www.boucherieducasino.ch/"/>
+  <link rel="preload" as="image" href="img/lever-soleil-ropraz.jpg" fetchpriority="high"/>
 
   <!-- Open Graph (Facebook, WhatsApp, LinkedIn...) -->
   <meta property="og:type" content="website"/>
@@ -612,7 +613,8 @@
     .casino-source {
       max-width: 1100px; margin: 3.5rem auto 0; font-size: 0.75rem; color: var(--warm-gray); font-style: italic;
     }
-    .hero-right { padding: 0; }
+    /* Fond couleur crépuscule tant que la photo / la vidéo charge (connexion lente) */
+    .hero-right { padding: 0; background: linear-gradient(to bottom, #4B3F78 0%, #B0506A 62%, #2A2224 70%, #1E1A1B 100%); }
     .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hero-photo-caption {
       position: absolute; left: 0; right: 0; bottom: 0; padding: 4rem 2rem 1.6rem; text-align: center;
