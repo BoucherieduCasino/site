@@ -997,7 +997,8 @@
       }
       #hero::before { inset: 0; }
       .hero-left { padding: 3.5rem 1.5rem 2rem; text-align: left; }
-      .hero-right { min-height: 420px; padding: 0; border-left: none; border-top: 1px solid var(--line); }
+      .hero-right { min-height: 540px; padding: 0; border-left: none; border-top: 1px solid var(--line); }
+      .hero-photo-caption { padding: 2.5rem 1.5rem 1.2rem; }
       .photo-feature { grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; }
       .photo-feature img { height: 420px; }
       .photo-row { grid-template-columns: 1fr; margin-top: 3rem; }
@@ -1071,7 +1072,26 @@
       </div>
     </div>
     <div class="hero-right">
-      <img class="hero-photo" src="img/vue-abattoir-ropraz.jpg" alt="Champs du Jorat au crépuscule, vus depuis l'abattoir de Ropraz" width="1800" height="1350">
+      <!-- Vidéo en accéléré du lever de soleil (boucle muette). La photo sert d'affiche pendant le chargement,
+           en mode économie d'énergie, en économie de données ou si l'utilisateur a réduit les animations. -->
+      <video class="hero-photo hero-video" muted loop playsinline preload="none"
+             poster="img/lever-soleil-ropraz.jpg" width="1080" height="1160"
+             aria-label="Lever de soleil en accéléré sur les champs du Jorat, vu depuis l'abattoir de Ropraz">
+        <source src="img/lever-soleil-ropraz.mp4" type="video/mp4">
+        <img class="hero-photo" src="img/lever-soleil-ropraz.jpg" alt="Lever de soleil sur les champs du Jorat, vu depuis l'abattoir de Ropraz" width="1080" height="1160">
+      </video>
+      <script>
+        (function () {
+          var v = document.querySelector('.hero-video');
+          if (!v) return;
+          var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var eco = navigator.connection && navigator.connection.saveData;
+          if (reduit || eco) return;
+          v.muted = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        })();
+      </script>
       <div class="hero-photo-caption">
         <p class="hero-quote">« La qualité<br>n'est pas un hasard »</p>
         <span>Vue depuis l'abattoir de Ropraz</span>
